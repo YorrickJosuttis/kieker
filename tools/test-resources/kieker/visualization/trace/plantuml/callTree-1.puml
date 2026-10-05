@@ -1,0 +1,11 @@
+@startdot
+
+digraph G {
+0[label ="'Entry'",shape=none];
+1[label ="localhost::\n@1:uxsim.utils\n.catch_exceptions_and_warn()",shape=none];
+
+0->1[style=solid,arrowhead=none,label="1." ]
+
+}
+@enddot
+

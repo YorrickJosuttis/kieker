@@ -33,6 +33,7 @@ import kieker.tools.common.TraceAnalysisParameters;
 import net.sourceforge.plantuml.FileFormat;
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.SourceStringReader;
+import net.sourceforge.plantuml.core.DiagramDescription;
 import teetime.framework.AbstractConsumerStage;
 
 /**
@@ -86,7 +87,8 @@ public class PlantUMLFileGenerator extends AbstractConsumerStage<File> {
 
     private File generate(final OutputFormat format, final String pumlSource, final File file) {
         try {
-            final byte[] imageBytes = generateImage(pumlSource, format.getFileFormat());
+            final PlantUMLRenderResult renderResult = generateImage(pumlSource, format.getFileFormat());
+            final byte[] imageBytes = renderResult.imageBytes();
             final File outputFile = new File(file.getAbsolutePath().replaceAll("\\.puml$", format.getExtension()));
             try (final var fos = Files.newOutputStream(outputFile.toPath())) {
                 fos.write(imageBytes);
@@ -106,11 +108,11 @@ public class PlantUMLFileGenerator extends AbstractConsumerStage<File> {
         }
     }
 
-    private byte[] generateImage(final String pumlSource, final FileFormat format) throws IOException {
+    protected PlantUMLRenderResult generateImage(final String pumlSource, final FileFormat format) throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         final SourceStringReader reader = new SourceStringReader(pumlSource);
-        reader.outputImage(out, new FileFormatOption(format));
-        return out.toByteArray();
+        final DiagramDescription diagramDescription = reader.outputImage(out, new FileFormatOption(format));
+        return new PlantUMLRenderResult(out.toByteArray(), diagramDescription);
     }
 
     @Override

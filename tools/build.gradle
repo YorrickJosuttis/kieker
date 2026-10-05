@@ -42,9 +42,12 @@ dependencies {
 	api fileTree(dir: rootProject.file('kieker-examples/JavaEEServletContainerExample/jetty/lib'), include: 'jetty-*.jar')
 
 	testImplementation "junit:junit:$libJunitVersion"
+	// for parameterized tests
+	testImplementation("pl.pragmatists:JUnitParams:1.1.1")
 
 	testImplementation project.project(':common').sourceSets.test.output
 	testImplementation project.project(':analysis').sourceSets.test.output
+	testImplementation project.project(':tools:trace-analysis')
 }
 
 // publishing

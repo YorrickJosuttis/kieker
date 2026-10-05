@@ -1,0 +1,126 @@
+@startdot
+digraph G {
+ rankdir=LR;
+"depNode_0" [label="'Entry'",shape="none"]
+subgraph "cluster_container1" {
+ label = "<<execution container>>\nlocalhost";
+ shape = "box";
+ style = "filled";
+ fillcolor = "white";
+subgraph "cluster_component_1" {
+ label = "<<deployment component>>\n@1:uxsim.utils";
+ shape = "box";
+ style = "filled";
+ fillcolor = "white";
+"depNode_2" [label="decorator()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_16" [label="get_font_for_matplotlib()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_18" [label="wrapper()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_1" [label="catch_exceptions_and_warn()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+}
+subgraph "cluster_component_2" {
+ label = "<<deployment component>>\n@2:uxsim.scenario_reader_writer";
+ shape = "box";
+ style = "filled";
+ fillcolor = "white";
+"depNode_8" [label="wrapper()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_3" [label="demand_info_record()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+}
+subgraph "cluster_component_3" {
+ label = "<<deployment component>>\n@3:uxsim.uxsim";
+ shape = "box";
+ style = "filled";
+ fillcolor = "white";
+"depNode_21" [label="num_vehicles()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_24" [label="in_out_flow_constraint()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_30" [label="record_log()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_13" [label="init_after_tmax_fix()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_29" [label="transfer()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_28" [label="flow_capacity_update()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_32" [label="homogeneous_DUO_update()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_37" [label="simulation_terminated()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_26" [label="generate()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_34" [label="carfollow()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_10" [label="addVehicle()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_4" [label="__init__()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_35" [label="route_next_link_choice()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_36" [label="end_trip()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_5" [label="addNode()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_12" [label="finalize_scenario()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_17" [label="print_scenario_stats()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_31" [label="route_search_all()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_6" [label="addLink()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_7" [label="get_node()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_11" [label="exec_simulation()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_23" [label="update()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_27" [label="signal_control()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_33" [label="route_pref_update()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_20" [label="density()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_9" [label="adddemand()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_22" [label="speed()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_25" [label="set_traveltime_instant()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+}
+subgraph "cluster_component_4" {
+ label = "<<deployment component>>\n@4:uxsim.analyzer";
+ shape = "box";
+ style = "filled";
+ fillcolor = "white";
+"depNode_38" [label="basic_analysis()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_40" [label="od_analysis()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_15" [label="load_font_data()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_41" [label="print_simple_stats()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_19" [label="show_simulation_progress()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_14" [label="__init__()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+"depNode_39" [label="od_to_pandas()",shape="oval",style="filled",color="#000000",fillcolor="white"]
+}
+}
+depNode_0->depNode_1[label=16, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_2[label=16, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_18[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_3[label=6, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_4[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_5[label=4, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_6[label=3, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_8[label=2, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_11[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_4->depNode_7[label=330, style="solid", arrowhead="open", color="#000000"]
+depNode_5->depNode_4[label=4, style="solid", arrowhead="open", color="#000000"]
+depNode_6->depNode_4[label=3, style="solid", arrowhead="open", color="#000000"]
+depNode_8->depNode_9[label=2, style="solid", arrowhead="open", color="#000000"]
+depNode_9->depNode_10[label=162, style="solid", arrowhead="open", color="#000000"]
+depNode_10->depNode_4[label=162, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_32[label=2, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_33[label=272, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_18[label=3, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_34[label=5413, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_37[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_23[label=26491, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_26[label=960, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_12[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_29[label=960, style="solid", arrowhead="open", color="#000000"]
+depNode_11->depNode_31[label=2, style="solid", arrowhead="open", color="#000000"]
+depNode_12->depNode_17[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_12->depNode_4[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_12->depNode_13[label=3, style="solid", arrowhead="open", color="#000000"]
+depNode_12->depNode_14[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_14->depNode_16[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_14->depNode_15[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_18->depNode_19[label=3, style="solid", arrowhead="open", color="#000000"]
+depNode_18->depNode_41[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_19->depNode_20[label=18, style="solid", arrowhead="open", color="#000000"]
+depNode_19->depNode_22[label=9, style="solid", arrowhead="open", color="#000000"]
+depNode_20->depNode_21[label=9, style="solid", arrowhead="open", color="#000000"]
+depNode_23->depNode_35[label=312, style="solid", arrowhead="open", color="#000000"]
+depNode_23->depNode_36[label=147, style="solid", arrowhead="open", color="#000000"]
+depNode_23->depNode_24[label=720, style="solid", arrowhead="open", color="#000000"]
+depNode_23->depNode_25[label=720, style="solid", arrowhead="open", color="#000000"]
+depNode_23->depNode_27[label=960, style="solid", arrowhead="open", color="#000000"]
+depNode_23->depNode_28[label=960, style="solid", arrowhead="open", color="#000000"]
+depNode_23->depNode_30[label=24811, style="solid", arrowhead="open", color="#000000"]
+depNode_25->depNode_22[label=287, style="solid", arrowhead="open", color="#000000"]
+depNode_36->depNode_30[label=147, style="solid", arrowhead="open", color="#000000"]
+depNode_37->depNode_38[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_38->depNode_39[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_39->depNode_40[label=1, style="solid", arrowhead="open", color="#000000"]
+}
+
+@enddot

@@ -1,0 +1,25 @@
+@startdot
+digraph G {
+ rankdir=LR;
+"depNode_0" [label="'Entry'",shape="none"]
+
+"depNode_1" [label="<<assembly component>>\n@1:uxsim.utils",shape="box",style="filled",color="#000000",fillcolor="white"]
+
+"depNode_2" [label="<<assembly component>>\n@2:uxsim.scenario_reader_writer",shape="box",style="filled",color="#000000",fillcolor="white"]
+
+"depNode_3" [label="<<assembly component>>\n@3:uxsim.uxsim",shape="box",style="filled",color="#000000",fillcolor="white"]
+
+"depNode_4" [label="<<assembly component>>\n@4:uxsim.analyzer",shape="box",style="filled",color="#000000",fillcolor="white"]
+
+depNode_0->depNode_1[label=33, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_2[label=8, style="solid", arrowhead="open", color="#000000"]
+depNode_0->depNode_3[label=9, style="solid", arrowhead="open", color="#000000"]
+depNode_1->depNode_4[label=4, style="solid", arrowhead="open", color="#000000"]
+depNode_2->depNode_3[label=2, style="solid", arrowhead="open", color="#000000"]
+depNode_3->depNode_1[label=3, style="solid", arrowhead="open", color="#000000"]
+depNode_3->depNode_4[label=2, style="solid", arrowhead="open", color="#000000"]
+depNode_4->depNode_1[label=1, style="solid", arrowhead="open", color="#000000"]
+depNode_4->depNode_3[label=27, style="solid", arrowhead="open", color="#000000"]
+}
+
+@enddot
