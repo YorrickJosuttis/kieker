@@ -19,11 +19,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.util.Arrays;
 import java.util.List;
-
-import junitparams.JUnitParamsRunner;
-import junitparams.Parameters;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -34,6 +30,8 @@ import org.junit.runner.RunWith;
 import kieker.tools.common.TraceAnalysisParameters;
 import kieker.tools.trace.analysis.TraceAnalysisToolMain;
 
+import junitparams.JUnitParamsRunner;
+import junitparams.Parameters;
 import net.sourceforge.plantuml.FileFormat;
 
 /**
@@ -59,11 +57,11 @@ public class TestPlantUMLFileGenerator {
     private static final String EXPECTED_DOT_GRAPH_DESCRIPTION = "(Dot)";
     private static final String EXPECTED_ERROR_DESCRIPTION = "(Error)";
 
-    private TraceAnalysisParameters parameters;
-    private PlantUMLFileGenerator generator;
-
     @Rule
     public final TemporaryFolder temporaryFolder = new TemporaryFolder();
+
+    private TraceAnalysisParameters parameters;
+    private PlantUMLFileGenerator generator;
 
     @Before
     public void initialize() {
@@ -202,9 +200,9 @@ public class TestPlantUMLFileGenerator {
                 "--png", "--svg", "--pdf" };
 
         final TraceAnalysisToolMain tool = new TraceAnalysisToolMain();
-        final TraceAnalysisParameters parameters = new TraceAnalysisParameters();
+        final TraceAnalysisParameters pipelineParameters = new TraceAnalysisParameters();
 
-        final int result = tool.run("Trace Analysis Tool", "trace-analysis", args, parameters);
+        final int result = tool.run("Trace Analysis Tool", "trace-analysis", args, pipelineParameters);
         org.junit.Assert.assertEquals(0, result);
 
         final File generatedFile = new File(outputDir, "aggregatedAssemblyCallTree.puml");
@@ -224,8 +222,8 @@ public class TestPlantUMLFileGenerator {
         }
 
         // compare generated file with expected file
-        List<String> generatedLines = Files.readAllLines(generatedFile.toPath());
-        List<String> expectedLines = Files.readAllLines(expectedFile.toPath());
+        final List<String> generatedLines = Files.readAllLines(generatedFile.toPath());
+        final List<String> expectedLines = Files.readAllLines(expectedFile.toPath());
         org.junit.Assert.assertEquals(generatedLines.size(), expectedLines.size());
         for (int i = 0; i < generatedLines.size(); i++) {
             org.junit.Assert.assertEquals(expectedLines.get(i), generatedLines.get(i));
