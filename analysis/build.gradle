@@ -4,8 +4,6 @@ plugins {
 	id 'maven-publish'
 }
 
-sourceCompatibility = 17
-
 // The following lines are necessay to create a test jar
 project.configurations {
 	testArchives.extendsFrom (testCompile)
@@ -32,11 +30,11 @@ dependencies {
 	api "org.apache.cxf:cxf:$libCxfVersion"			// cxf-bundle
 
 	api "org.eclipse.emf:org.eclipse.emf.common:2.45.0"
-	api "org.eclipse.emf:org.eclipse.emf.ecore.xmi:2.40.0"
+	api "org.eclipse.emf:org.eclipse.emf.ecore.xmi:${libEMFEcoreXmiVersion}"
 	api "org.eclipse.emf:org.eclipse.emf.ecore:2.42.0"
 
 	api "com.rabbitmq:amqp-client:$libAmqpVersion"
-	api "nz.ac.waikato.cms.weka:weka-stable:3.8.6" // used by behavior analysis
+	api "nz.ac.waikato.cms.weka:weka-stable:3.8.7" // used by behavior analysis
 
 	api "de.cau.cs.se.teetime:teetime:${libTeetimeVersion}"
 

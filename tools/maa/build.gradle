@@ -3,15 +3,19 @@ plugins {
 	id 'eclipse'
 }
 
-sourceCompatibility = 17
-targetCompatibility = 17
 
 distTar.enabled=false
 distZip.enabled=true
 
-mainClassName='kieker.tools.maa.ModelArchitectureAnalysisMain'
+application {
+	mainClass = 'kieker.tools.maa.ModelArchitectureAnalysisMain'
+}
 
 sourceSets.main.resources.srcDirs = [ '../resources' ]
+
+test {
+	useJUnitPlatform()
+}
 
 dependencies {
 	implementation project(":common")
@@ -22,7 +26,7 @@ dependencies {
 
 	// https://mvnrepository.com/artifact/org.eclipse.emf/org.eclipse.emf.ecore
 	implementation "org.eclipse.emf:org.eclipse.emf.ecore:2.42.0"
-	implementation "org.eclipse.emf:org.eclipse.emf.ecore.xmi:2.40.0"
+	implementation "org.eclipse.emf:org.eclipse.emf.ecore.xmi:${libEMFEcoreXmiVersion}"
 
 	implementation "com.fasterxml.jackson.core:jackson-databind:2.22.1"
 
@@ -36,6 +40,7 @@ dependencies {
 	// https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api
 	testImplementation "org.junit.jupiter:junit-jupiter-api:${libJunitJupiterVersion}"
 	testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${libJunitJupiterVersion}"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 
 	testImplementation project (path: ':common', configuration: 'testArchives')
 	testImplementation project (path: ':tools', configuration: 'testArchives')
